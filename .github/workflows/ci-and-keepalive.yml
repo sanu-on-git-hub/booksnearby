@@ -1,0 +1,32 @@
+name: CI & Supabase Keep-Alive
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Ping /api/health every 5 days to prevent Supabase free-tier inactivity pause
+    - cron: '0 9 */5 * *'
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npx tsc --noEmit
+
+  keepalive:
+    if: github.event_name == 'schedule' && vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping BookLoop healthcheck
+        run: curl -fsS "${{ vars.APP_URL }}/api/health"

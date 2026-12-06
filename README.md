@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BooksNearby
 
-## Getting Started
+> **Every book deserves another reader.** *(Working name — check domain, trademark, and handle availability before public launch.)*  
+> A local book marketplace and discovery platform where readers buy, sell, rent, swap, donate, and request books nearby.
 
-First, run the development server:
+## Stack
+- **Frontend & SSR:** Next.js (App Router) + TypeScript + Tailwind CSS
+- **Database, Auth, Storage, Realtime:** Supabase (PostgreSQL + PostGIS)
+- **Hosting (Target):** Cloudflare Pages / Workers (confirm commercial-use terms before launching paid/ad-supported traffic)
+- **Maps:** OpenStreetMap via Leaflet
+- **Bot Protection (Optional Free Tier):** Cloudflare Turnstile
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local Development Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Create a free Supabase project:**
+   - Enable the **PostGIS** extension (`Database -> Extensions -> postgis`).
+   - Run `supabase/setup_all.sql` inside the Supabase SQL Editor (or run `supabase/migrations/0001`–`0005` followed by `supabase/seed.sql` in order).
+   - See [DEPLOY.md](./DEPLOY.md) for the complete launch checklist.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (and `SUPABASE_SERVICE_ROLE_KEY` for account deletion, plus optional Cloudflare Turnstile keys).
 
-## Learn More
+4. **Run tests & development server:**
+   ```bash
+   npm test
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Core Routes
+- `/` — Home page, search, categories & wanted highlights
+- `/marketplace` — Browse & filter across all genres and Sell/Rent/Swap/Donate
+- `/nearby` — PostGIS radius search + OpenStreetMap view
+- `/wanted` — Wanted book requests ("Books people are looking for")
+- `/sell` & `/books/[id]/edit` — Create & edit listings with EXIF-stripped photo compression
+- `/books/[id]` — Book details, favorite, buy/rent request, contact seller, reporting
+- `/messages` & `/messages/[id]` — Realtime buyer-seller chat with block/report
+- `/dashboard` — My listings, orders, rentals, due dates & reviews
+- `/profile` & `/u/[id]` — Account settings, JSON data export, deletion & public profile
+- `/admin` — Server-verified moderation console & audit logs
+- `/about`, `/safety`, `/help`, `/guides`, `/community-standards`, `/privacy`, `/terms`
