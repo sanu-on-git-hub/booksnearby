@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Help & FAQ',
@@ -46,10 +47,14 @@ export default function HelpPage() {
       </div>
 
       <div className="mt-10 rounded-2xl border border-border bg-background p-6 text-sm">
-        <h2 className="font-bold text-navy">Need moderation help or have a grievance?</h2>
+        <h2 className="font-bold text-navy">Need moderation help, support, or have a grievance?</h2>
         <p className="mt-1 text-muted">
           Use the <strong>Report</strong> button on any listing or conversation for fastest review,
-          or review our{' '}
+          email{' '}
+          <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">
+            {SUPPORT_EMAIL}
+          </a>
+          , or review our{' '}
           <Link href="/safety" className="font-semibold text-primary hover:underline">
             Safety Guidelines
           </Link>{' '}

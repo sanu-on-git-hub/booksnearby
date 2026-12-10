@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -45,6 +46,17 @@ export default function PrivacyPage() {
           <p className="mt-2">
             You may export a JSON copy of your data or permanently delete your account, listings,
             and uploaded photos at any time from your Profile &amp; Account Settings page.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-navy">5. Contact &amp; Grievance Channel</h2>
+          <p className="mt-2">
+            For privacy inquiries, data deletion requests, or grievance concerns, email{' '}
+            <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">
+              {SUPPORT_EMAIL}
+            </a>
+            .
           </p>
         </section>
       </div>

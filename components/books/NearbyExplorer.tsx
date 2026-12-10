@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { List, Loader2, Map as MapIcon, MapPin, Navigation, Search } from 'lucide-react';
 import { BookCard } from '@/components/books/BookCard';
+import { LocationSearchInput } from '@/components/maps/LocationSearchInput';
+import type { GeocodePlace } from '@/app/api/geocode/route';
 import {
   BOOK_CATEGORIES,
   CITY_COORDINATES,
@@ -81,20 +83,40 @@ export function NearbyExplorer() {
     }
   }
 
+  function handlePlaceSelect(place: GeocodePlace) {
+    setSelectedCity(place.city);
+    setLat(place.lat);
+    setLng(place.lng);
+    setLocationNote(`Showing books within ${radiusKm} km of ${place.label}`);
+  }
+
   function detectGps() {
     if (!navigator.geolocation) {
-      setLocationNote('Browser geolocation unavailable — select your city instead.');
+      setLocationNote('Browser geolocation unavailable — search a neighborhood or select a city.');
       return;
     }
     setLocationNote('Requesting approximate location...');
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLat(Number(pos.coords.latitude.toFixed(5)));
-        setLng(Number(pos.coords.longitude.toFixed(5)));
+      async (pos) => {
+        const nextLat = Number(pos.coords.latitude.toFixed(5));
+        const nextLng = Number(pos.coords.longitude.toFixed(5));
+        setLat(nextLat);
+        setLng(nextLng);
+        try {
+          const res = await fetch(`/api/geocode?lat=${nextLat}&lng=${nextLng}`);
+          const json = (await res.json()) as { place?: GeocodePlace };
+          if (json.place) {
+            setSelectedCity(json.place.city);
+            setLocationNote(`Showing books within ${radiusKm} km of ${json.place.label}`);
+            return;
+          }
+        } catch {
+          // Keep generic label below
+        }
         setLocationNote(`Showing books within ${radiusKm} km of your current location`);
       },
       () => {
-        setLocationNote('Location access denied — using city selector.');
+        setLocationNote('Location access denied — search an area or use city selector.');
       },
       { enableHighAccuracy: false, timeout: 8000 },
     );
@@ -115,17 +137,28 @@ export function NearbyExplorer() {
             </button>
 
             <select
-              aria-label="Select city"
-              value={selectedCity}
-              onChange={(e) => handleCitySelect(e.target.value)}
+              aria-label="Quick city preset"
+              value={CITY_COORDINATES[selectedCity] ? selectedCity : ''}
+              onChange={(e) => {
+                if (e.target.value) handleCitySelect(e.target.value);
+              }}
               className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-navy focus:border-primary focus:outline-none"
             >
+              <option value="" disabled>
+                {selectedCity || 'Select city'}
+              </option>
               {Object.keys(CITY_COORDINATES).map((city) => (
                 <option key={city} value={city}>
                   {city}
                 </option>
               ))}
             </select>
+
+            <LocationSearchInput
+              onSelect={handlePlaceSelect}
+              placeholder="Search city, area, or PIN..."
+              className="w-full sm:w-64"
+            />
 
             <select
               aria-label="Search radius"

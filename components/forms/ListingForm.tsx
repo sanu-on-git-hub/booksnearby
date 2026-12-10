@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -14,7 +15,9 @@ import {
   Trash2,
 } from 'lucide-react';
 import { createListingAction, updateListingAction } from '@/app/sell/actions';
+import type { GeocodePlace } from '@/app/api/geocode/route';
 import { BookCard } from '@/components/books/BookCard';
+import { LocationSearchInput } from '@/components/maps/LocationSearchInput';
 import { compressBookPhoto, type CompressedImageResult } from '@/lib/images/compress';
 import { createClient } from '@/lib/supabase/client';
 import {
@@ -81,6 +84,18 @@ const TRANSACTION_CARDS: {
   { id: 'swap', title: 'Swap', hint: 'Trade for another book' },
   { id: 'donate', title: 'Donate (Free)', hint: 'Give away for ₹0' },
 ];
+
+const ListingAreaMap = dynamic(
+  () => import('@/components/maps/NearbyMap').then((mod) => mod.NearbyMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[220px] items-center justify-center rounded-2xl border border-border bg-background text-xs text-muted">
+        Loading map preview...
+      </div>
+    ),
+  },
+);
 
 export function ListingForm({
   isConfigured,
@@ -200,20 +215,44 @@ export function ListingForm({
     }
   }
 
+  function handlePlaceSelect(place: GeocodePlace) {
+    setCity(place.city);
+    setPickupArea(place.area);
+    setLat(place.lat);
+    setLng(place.lng);
+    setGpsStatus(`Selected "${place.label}" — saved coordinates will be fuzzed (~400m) for privacy.`);
+  }
+
   function detectLocation() {
     if (!navigator.geolocation) {
-      setGpsStatus('Geolocation is not supported by your browser. Choose a city below.');
+      setGpsStatus('Geolocation is not supported by your browser. Search your area below.');
       return;
     }
     setGpsStatus('Detecting approximate location...');
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLat(Number(pos.coords.latitude.toFixed(5)));
-        setLng(Number(pos.coords.longitude.toFixed(5)));
+      async (pos) => {
+        const nextLat = Number(pos.coords.latitude.toFixed(5));
+        const nextLng = Number(pos.coords.longitude.toFixed(5));
+        setLat(nextLat);
+        setLng(nextLng);
+        try {
+          const res = await fetch(`/api/geocode?lat=${nextLat}&lng=${nextLng}`);
+          const json = (await res.json()) as { place?: GeocodePlace };
+          if (json.place) {
+            setCity(json.place.city);
+            setPickupArea(json.place.area);
+            setGpsStatus(
+              `Detected "${json.place.label}". Exact coordinates will be fuzzed (~400m) for privacy.`,
+            );
+            return;
+          }
+        } catch {
+          // Keep coordinates only
+        }
         setGpsStatus('Location captured. Exact coordinates will be fuzzed (~400m) for privacy.');
       },
       () => {
-        setGpsStatus('Location permission denied. Using selected city center instead.');
+        setGpsStatus('Location permission denied. Search your neighborhood or enter your city below.');
       },
       { enableHighAccuracy: false, timeout: 8000 },
     );
@@ -795,23 +834,36 @@ export function ListingForm({
           </button>
         </div>
 
+        <div className="mt-4">
+          <label className="mb-1.5 block text-xs font-semibold text-navy">
+            Search Area on Map (OpenStreetMap)
+          </label>
+          <LocationSearchInput
+            onSelect={handlePlaceSelect}
+            placeholder="Type your neighborhood, city, or PIN code (e.g. Koramangala, Indore, 400050)..."
+          />
+        </div>
+
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
             <label htmlFor="city" className="block text-sm font-medium text-navy">
-              City *
+              City / Town *
             </label>
-            <select
+            <input
               id="city"
+              type="text"
+              required
+              list="booksnearby-cities"
               value={city}
               onChange={(e) => handleCityChange(e.target.value)}
+              placeholder="e.g. Pune, Indore, Jaipur"
               className="mt-1.5 h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-navy focus:border-primary focus:outline-none"
-            >
+            />
+            <datalist id="booksnearby-cities">
               {Object.keys(CITY_COORDINATES).map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
+                <option key={c} value={c} />
               ))}
-            </select>
+            </datalist>
           </div>
 
           <div>
@@ -849,6 +901,17 @@ export function ListingForm({
         </div>
 
         {gpsStatus && <p className="mt-2.5 text-xs text-primary">{gpsStatus}</p>}
+
+        <div className="mt-4">
+          <ListingAreaMap
+            centerLat={lat}
+            centerLng={lng}
+            radiusKm={2}
+            listings={[]}
+            heightClass="h-[220px]"
+            caption="Approximate pickup zone preview — your exact address is never published."
+          />
+        </div>
       </section>
 
       {/* Preview Toggle */}

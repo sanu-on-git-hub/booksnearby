@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Community Standards',
@@ -30,7 +31,11 @@ export default function CommunityStandardsPage() {
             Reported listings and accounts are reviewed by moderators, who may dismiss reports,
             remove violating listings, or suspend repeat-offending accounts. All moderation actions
             are logged in an internal audit trail. Users who believe a listing was removed in
-            error may contact support referencing the listing ID.
+            error may email{' '}
+            <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">
+              {SUPPORT_EMAIL}
+            </a>{' '}
+            referencing the listing ID.
           </p>
         </section>
       </div>

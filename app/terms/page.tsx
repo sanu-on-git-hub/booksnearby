@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -35,6 +36,17 @@ export default function TermsPage() {
             Readers are responsible for inspecting books in person at safe public venues before
             exchanging money or books. Rental duration, deposits, and return condition terms are
             agreed directly between the owner and renter.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-navy">4. Support &amp; Grievance Contact</h2>
+          <p className="mt-2">
+            Questions, policy concerns, or takedown/appeal requests may be sent to{' '}
+            <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">
+              {SUPPORT_EMAIL}
+            </a>
+            .
           </p>
         </section>
       </div>

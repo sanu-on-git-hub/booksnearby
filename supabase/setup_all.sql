@@ -52,13 +52,18 @@ SET search_path = public
 AS $$
 DECLARE
   v_name text;
+  v_role text;
 BEGIN
   v_name := COALESCE(
     NULLIF(trim(NEW.raw_user_meta_data ->> 'display_name'), ''),
-    split_part(COALESCE(NEW.email, 'Student'), '@', 1)
+    split_part(COALESCE(NEW.email, 'Reader'), '@', 1)
   );
-  INSERT INTO public.profiles (id, display_name)
-  VALUES (NEW.id, left(v_name, 80))
+  v_role := CASE
+    WHEN lower(COALESCE(NEW.email, '')) = 'xyz733954@gmail.com' THEN 'admin'
+    ELSE 'user'
+  END;
+  INSERT INTO public.profiles (id, display_name, role)
+  VALUES (NEW.id, left(v_name, 80), v_role)
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
@@ -1656,3 +1661,10 @@ INSERT INTO public.categories (kind, name, slug, sort_order) VALUES
   ('board', 'State Board', 'board-state', 30),
   ('board', 'University / Technical', 'board-university', 50)
 ON CONFLICT (slug) DO NOTHING;
+
+-- Promote owner admin account if already registered
+UPDATE public.profiles
+SET role = 'admin'
+WHERE id IN (
+  SELECT id FROM auth.users WHERE lower(email) = 'xyz733954@gmail.com'
+);

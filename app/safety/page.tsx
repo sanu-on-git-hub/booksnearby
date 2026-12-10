@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AlertTriangle, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Safety Guidelines',
@@ -63,6 +64,10 @@ export default function SafetyPage() {
             <Link href="/community-standards" className="font-semibold text-primary hover:underline">
               Community Standards
             </Link>
+            , or reach support directly at{' '}
+            <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">
+              {SUPPORT_EMAIL}
+            </a>
             .
           </p>
         </section>

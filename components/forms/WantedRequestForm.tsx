@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Plus } from 'lucide-react';
 import { createWantedRequestAction } from '@/app/wanted/actions';
+import type { GeocodePlace } from '@/app/api/geocode/route';
+import { LocationSearchInput } from '@/components/maps/LocationSearchInput';
 import {
   BOOK_CATEGORIES,
   CITY_COORDINATES,
@@ -31,6 +33,8 @@ export function WantedRequestForm({
   const [budget, setBudget] = useState('');
   const [city, setCity] = useState('Pune');
   const [pickupArea, setPickupArea] = useState('');
+  const [lat, setLat] = useState(CITY_COORDINATES.Pune.lat);
+  const [lng, setLng] = useState(CITY_COORDINATES.Pune.lng);
   const [radiusKm, setRadiusKm] = useState('15');
   const [notes, setNotes] = useState('');
 
@@ -52,7 +56,6 @@ export function WantedRequestForm({
       return;
     }
 
-    const coords = CITY_COORDINATES[city] ?? CITY_COORDINATES.Pune;
     setSubmitting(true);
     const res = await createWantedRequestAction({
       title,
@@ -65,8 +68,8 @@ export function WantedRequestForm({
       budget: budget ? Number(budget) : null,
       pickup_area: pickupArea,
       city,
-      lat: coords.lat,
-      lng: coords.lng,
+      lat,
+      lng,
       radius_km: Number(radiusKm) || 15,
       notes,
     });
@@ -232,22 +235,48 @@ export function WantedRequestForm({
               />
             </div>
 
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-navy">
+                Find Area on Map (optional)
+              </label>
+              <LocationSearchInput
+                onSelect={(place: GeocodePlace) => {
+                  setCity(place.city);
+                  setPickupArea(place.area);
+                  setLat(place.lat);
+                  setLng(place.lng);
+                }}
+                placeholder="Search any city, area, or PIN code..."
+                className="mt-1"
+              />
+            </div>
+
             <div>
               <label htmlFor="w-city" className="block text-xs font-semibold text-navy">
                 City *
               </label>
-              <select
+              <input
                 id="w-city"
+                type="text"
+                required
+                list="wanted-cities"
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setCity(next);
+                  const preset = CITY_COORDINATES[next];
+                  if (preset) {
+                    setLat(preset.lat);
+                    setLng(preset.lng);
+                  }
+                }}
                 className="mt-1 h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-navy"
-              >
+              />
+              <datalist id="wanted-cities">
                 {Object.keys(CITY_COORDINATES).map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
+                  <option key={c} value={c} />
                 ))}
-              </select>
+              </datalist>
             </div>
 
             <div>

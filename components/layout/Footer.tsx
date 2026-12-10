@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '@/lib/config/site';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
@@ -89,13 +90,24 @@ export function Footer() {
                   Terms of Service
                 </Link>
               </li>
+              <li>
+                <a href={SUPPORT_MAILTO} className="hover:text-white">
+                  Contact ({SUPPORT_EMAIL})
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>© 2026 BooksNearby (Working name). All readers welcome.</p>
-          <p>Direct reader-to-reader exchange — meet in safe public places and inspect books in person.</p>
+          <p>
+            Support:{' '}
+            <a href={SUPPORT_MAILTO} className="text-slate-200 underline hover:text-white">
+              {SUPPORT_EMAIL}
+            </a>{' '}
+            · Meet in safe public places and inspect books in person.
+          </p>
         </div>
       </div>
     </footer>
