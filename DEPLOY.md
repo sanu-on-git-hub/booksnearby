@@ -1,4 +1,4 @@
-# BooksNearby Launch & Cloudflare Git Deployment Guide
+# BooksNearbyMe Launch & Cloudflare Git Deployment Guide
 
 This project runs on **Next.js 16** with **@opennextjs/cloudflare** (`open-next.config.ts` and `wrangler.jsonc`) and deploys directly from GitHub to **Cloudflare Workers**.
 
@@ -20,7 +20,7 @@ Set these in `.env.local` for local development and in **Cloudflare Dashboard �
 ## 2. Maps & Geocoding (Free, Zero API Keys)
 
 - Interactive maps render via **Leaflet + OpenStreetMap** tiles (`components/maps/NearbyMap.tsx`).
-- Place/PIN-code search and GPS reverse geocoding run through **`/api/geocode`** using free OpenStreetMap-backed **Photon + Nominatim** endpoints (`User-Agent: BooksNearby/1.0 (xyz733954@gmail.com)`) with edge caching and preset city fallbacks — no paid Google Maps or Mapbox key needed.
+- Place/PIN-code search and GPS reverse geocoding run through **`/api/geocode`** using free OpenStreetMap-backed **Photon + Nominatim** endpoints (`User-Agent: BooksNearbyMe/1.0 (xyz733954@gmail.com)`) with edge caching and preset city fallbacks — no paid Google Maps or Mapbox key needed.
 
 ## 3. Database, Storage & Auth Setup (Supabase)
 

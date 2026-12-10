@@ -15,8 +15,8 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-navy">1. Intermediary Platform Role</h2>
           <p className="mt-2">
-            BooksNearby connects local readers to buy, sell, rent, swap, and donate physical books.
-            BooksNearby does not process payments, hold escrow, insure rental deposits, or
+            BooksNearbyMe connects local readers to buy, sell, rent, swap, and donate physical books.
+            BooksNearbyMe does not process payments, hold escrow, insure rental deposits, or
             guarantee any transaction or listing accuracy.
           </p>
         </section>

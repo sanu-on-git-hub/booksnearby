@@ -114,7 +114,7 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="h-4 w-4 object-contain"
               />
-              BooksNearby · Every book deserves another reader
+              BooksNearbyMe · Every book deserves another reader
             </span>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-navy sm:text-5xl sm:leading-[1.12]">
@@ -282,7 +282,7 @@ export default function HomePage() {
               Simple &amp; Local
             </span>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-navy">
-              How BooksNearby works
+              How BooksNearbyMe works
             </h2>
           </div>
           <Link
@@ -402,7 +402,7 @@ export default function HomePage() {
               Approximate pickup areas. Honest peer-to-peer exchange.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              BooksNearby strips EXIF GPS data from photos, fuzzes map coordinates, and never
+              BooksNearbyMe strips EXIF GPS data from photos, fuzzes map coordinates, and never
               publishes your exact address or phone number by default.
             </p>
           </div>

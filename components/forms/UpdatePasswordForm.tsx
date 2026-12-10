@@ -49,7 +49,7 @@ export function UpdatePasswordForm() {
     <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
       <h1 className="text-center text-2xl font-bold text-navy">Set a new password</h1>
       <p className="mt-1.5 text-center text-sm text-muted">
-        Choose a strong password for your BooksNearby account.
+        Choose a strong password for your BooksNearbyMe account.
       </p>
 
       {error && (

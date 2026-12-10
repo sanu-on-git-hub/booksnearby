@@ -875,7 +875,7 @@ AS $$
     AND p.is_suspended = false
     AND (
       o.pt IS NULL
-      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 1) * 1000.0)
+      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 0.25) * 1000.0)
     )
     AND (
       p_query IS NULL
@@ -1017,7 +1017,7 @@ AS $$
     AND p.is_suspended = false
     AND (
       o.pt IS NULL
-      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 1) * 1000.0)
+      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 0.25) * 1000.0)
     )
     AND (
       p_query IS NULL
@@ -1332,7 +1332,7 @@ AS $$
     AND p.is_suspended = false
     AND (
       o.pt IS NULL
-      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 1) * 1000.0)
+      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 0.25) * 1000.0)
     )
     AND (
       p_query IS NULL
@@ -1490,7 +1490,7 @@ AS $$
     AND p.is_suspended = false
     AND (
       o.pt IS NULL
-      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 1) * 1000.0)
+      OR extensions.ST_DWithin(l.location, o.pt, greatest(p_radius_km, 0.25) * 1000.0)
     )
     AND (
       p_query IS NULL

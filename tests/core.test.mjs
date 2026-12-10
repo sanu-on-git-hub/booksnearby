@@ -18,6 +18,8 @@ test('haversineDistanceKm computes realistic Pune-to-Mumbai distance', () => {
 
 test('formatDistanceKm and formatINR format cleanly', () => {
   assert.equal(formatDistanceKm(0.45), '450 m away');
+  assert.equal(formatDistanceKm(0.5), '500 m away');
+  assert.equal(formatDistanceKm(1), '1.0 km away');
   assert.equal(formatDistanceKm(3.25), '3.3 km away');
   assert.equal(formatINR(420), '₹420');
 });

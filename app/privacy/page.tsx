@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-navy">1. Data We Collect &amp; Why</h2>
           <p className="mt-2">
-            BooksNearby collects only the minimum data needed to run the marketplace: your email
+            BooksNearbyMe collects only the minimum data needed to run the marketplace: your email
             address for authentication, public display name, optional coarse city/locality, book
             listings and photos, wanted requests, favorites, and private in-app messages. Optional
             phone numbers remain hidden unless you explicitly enable visibility.

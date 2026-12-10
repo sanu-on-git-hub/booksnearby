@@ -51,7 +51,7 @@ async function AdminLoader() {
       <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
         <p className="font-bold text-red-900">Access Denied</p>
         <p className="mt-1 text-xs text-red-700">
-          This area is restricted to server-verified BooksNearby moderators.
+          This area is restricted to server-verified BooksNearbyMe moderators.
         </p>
       </div>
     );

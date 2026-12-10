@@ -25,12 +25,28 @@ const NearbyMap = dynamic(
   },
 );
 
-export function NearbyExplorer() {
+const RADIUS_OPTIONS = [
+  { label: 'Within 500 m', value: 0.5 },
+  { label: 'Within 1 km', value: 1 },
+  { label: 'Within 2 km', value: 2 },
+  { label: 'Within 5 km', value: 5 },
+  { label: 'Within 10 km', value: 10 },
+  { label: 'Within 15 km', value: 15 },
+  { label: 'Within 25 km', value: 25 },
+  { label: 'Within 50 km', value: 50 },
+  { label: 'Within 100 km', value: 100 },
+];
+
+function formatRadiusText(km: number): string {
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km} km`;
+}
+
+export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string }) {
   const [selectedCity, setSelectedCity] = useState('Pune');
   const [lat, setLat] = useState(CITY_COORDINATES.Pune.lat);
   const [lng, setLng] = useState(CITY_COORDINATES.Pune.lng);
   const [radiusKm, setRadiusKm] = useState(15);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState<'all' | 'sale' | 'rent' | 'swap' | 'donate'>('all');
   const [category, setCategory] = useState('');
   const [classGrade, setClassGrade] = useState('');
@@ -79,7 +95,7 @@ export function NearbyExplorer() {
     if (coords) {
       setLat(coords.lat);
       setLng(coords.lng);
-      setLocationNote(`Showing books within ${radiusKm} km of ${city}`);
+      setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of ${city}`);
     }
   }
 
@@ -87,7 +103,7 @@ export function NearbyExplorer() {
     setSelectedCity(place.city);
     setLat(place.lat);
     setLng(place.lng);
-    setLocationNote(`Showing books within ${radiusKm} km of ${place.label}`);
+    setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of ${place.label}`);
   }
 
   function detectGps() {
@@ -107,13 +123,15 @@ export function NearbyExplorer() {
           const json = (await res.json()) as { place?: GeocodePlace };
           if (json.place) {
             setSelectedCity(json.place.city);
-            setLocationNote(`Showing books within ${radiusKm} km of ${json.place.label}`);
+            setLocationNote(
+              `Showing books within ${formatRadiusText(radiusKm)} of ${json.place.label}`,
+            );
             return;
           }
         } catch {
           // Keep generic label below
         }
-        setLocationNote(`Showing books within ${radiusKm} km of your current location`);
+        setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of your current location`);
       },
       () => {
         setLocationNote('Location access denied — search an area or use city selector.');
@@ -166,9 +184,9 @@ export function NearbyExplorer() {
               onChange={(e) => setRadiusKm(Number(e.target.value))}
               className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-navy focus:border-primary focus:outline-none"
             >
-              {[2, 5, 10, 15, 25, 50, 100].map((km) => (
-                <option key={km} value={km}>
-                  Within {km} km
+              {RADIUS_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
                 </option>
               ))}
             </select>
@@ -281,9 +299,13 @@ export function NearbyExplorer() {
         />
       ) : listings.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-surface p-12 text-center">
-          <p className="font-semibold text-navy">No books found within {radiusKm} km</p>
+          <p className="font-semibold text-navy">
+            No books found within {formatRadiusText(radiusKm)}
+          </p>
           <p className="mt-1 text-sm text-muted">
-            Try increasing the search radius, clearing filters, or switching cities above.
+            {radiusKm <= 1
+              ? 'Seller pins are privacy-fuzzed (~400 m), so try expanding to 1 km or 2 km, clearing filters, or switching areas above.'
+              : 'Try increasing the search radius, clearing filters, or switching areas above.'}
           </p>
         </div>
       ) : (

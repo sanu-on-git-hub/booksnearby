@@ -117,8 +117,8 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
     <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
       <div className="text-center">
         <h1 className="text-2xl font-bold text-navy">
-          {mode === 'login' && 'Welcome back to BooksNearby'}
-          {mode === 'signup' && 'Create your BooksNearby account'}
+          {mode === 'login' && 'Welcome back to BooksNearbyMe'}
+          {mode === 'signup' && 'Create your BooksNearbyMe account'}
           {mode === 'reset' && 'Reset your password'}
         </h1>
         <p className="mt-1.5 text-sm text-muted">
@@ -251,7 +251,7 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
       <div className="mt-6 border-t border-border pt-4 text-center text-sm text-muted">
         {mode === 'login' && (
           <>
-            New to BooksNearby?{' '}
+            New to BooksNearbyMe?{' '}
             <Link href="/signup" className="font-semibold text-primary hover:underline">
               Create an account
             </Link>

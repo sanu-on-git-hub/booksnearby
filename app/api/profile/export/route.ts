@@ -42,7 +42,7 @@ export async function GET() {
     status: 200,
     headers: {
       'Content-Type': 'application/json',
-      'Content-Disposition': 'attachment; filename="booksnearby-my-data.json"',
+      'Content-Disposition': 'attachment; filename="booksnearbyme-my-data.json"',
     },
   });
 }

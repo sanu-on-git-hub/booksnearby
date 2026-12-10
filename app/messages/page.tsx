@@ -41,7 +41,7 @@ async function MessagesInbox({
       <div className="rounded-2xl border border-border bg-surface p-8 text-center">
         <h2 className="text-xl font-bold text-navy">Sign in to view your messages</h2>
         <p className="mt-2 text-sm text-muted">
-          Chat directly with local buyers and sellers inside BooksNearby.
+          Chat directly with local buyers and sellers inside BooksNearbyMe.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link

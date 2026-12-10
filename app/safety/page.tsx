@@ -37,7 +37,7 @@ export default function SafetyPage() {
             <li>Inspect book edition, binding, and pages in person before paying.</li>
             <li>Never share OTPs, bank PINs, passwords, or unnecessary ID documents.</li>
             <li>Avoid sending advance payments to unknown strangers before seeing the book.</li>
-            <li>Keep communication inside BooksNearby chat so block and report tools remain available.</li>
+            <li>Keep communication inside BooksNearbyMe chat so block and report tools remain available.</li>
           </ul>
         </section>
 

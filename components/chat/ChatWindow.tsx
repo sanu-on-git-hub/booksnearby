@@ -129,7 +129,7 @@ export function ChatWindow({
       setError(res.error ?? 'Could not report user.');
       return;
     }
-    setNotice('User reported to BooksNearby moderators.');
+    setNotice('User reported to BooksNearbyMe moderators.');
   }
 
   return (

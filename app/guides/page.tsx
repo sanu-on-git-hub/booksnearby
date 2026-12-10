@@ -22,7 +22,7 @@ const GUIDES = [
     summary:
       'Renting saves 60–75% on expensive reference books for a single semester or exam cycle—keep it smooth for both sides.',
     points: [
-      'Agree on exact return date and deposit amount in BooksNearby chat before meeting.',
+      'Agree on exact return date and deposit amount in BooksNearbyMe chat before meeting.',
       'Take quick photos of book condition at handoff and return.',
       'Keep books free of pen marks so you receive 100% of your refundable deposit back.',
     ],

@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'BooksNearby — Find · Buy · Sell · Rent · Exchange',
-    short_name: 'BooksNearby',
+    name: 'BooksNearbyMe — Find · Buy · Sell · Rent · Exchange',
+    short_name: 'BooksNearbyMe',
     description:
       'Every book deserves another reader. Discover books to buy, sell, rent, swap, or donate near you.',
     start_url: '/',

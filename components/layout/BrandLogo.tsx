@@ -23,7 +23,7 @@ export function BrandLogo({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand-logo.png?v=3"
-          alt="BooksNearby logo"
+          alt="BooksNearbyMe logo"
           className="h-full w-full object-contain"
         />
       </span>
@@ -33,7 +33,7 @@ export function BrandLogo({
             darkText ? 'text-navy' : 'text-white'
           }`}
         >
-          Books<span className="text-primary">Nearby</span>
+          Books<span className="text-primary">NearbyMe</span>
         </span>
         {showTagline && (
           <span

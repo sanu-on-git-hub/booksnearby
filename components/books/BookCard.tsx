@@ -74,7 +74,7 @@ export function BookCard({ listing, isPreview = false }: BookCardProps) {
               </p>
             </div>
             <p className="truncate pl-1.5 text-[10px] text-white/80">
-              {listing.author ?? listing.board ?? 'BooksNearby'}
+              {listing.author ?? listing.board ?? 'BooksNearbyMe'}
             </p>
           </div>
         )}

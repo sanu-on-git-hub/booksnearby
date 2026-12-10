@@ -476,6 +476,13 @@ async function MarketplaceContent({
                 </Link>
               )}
             </div>
+            <Link
+              href={query ? `/nearby?q=${encodeURIComponent(query)}` : '/nearby'}
+              className="mb-4 flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50/70 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-red-100"
+            >
+              <MapPin className="h-3.5 w-3.5" />
+              Filter by 500 m / 1 km distance →
+            </Link>
             <FilterFormFields {...filterProps} />
           </div>
         </aside>

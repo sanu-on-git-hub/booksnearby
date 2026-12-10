@@ -22,7 +22,7 @@ const reverseSchema = z.object({
   lng: z.coerce.number().min(-180).max(180),
 });
 
-const USER_AGENT = `BooksNearby/1.0 (${SUPPORT_EMAIL})`;
+const USER_AGENT = `BooksNearbyMe/1.0 (${SUPPORT_EMAIL})`;
 
 interface PhotonFeature {
   geometry?: { coordinates?: [number, number] };

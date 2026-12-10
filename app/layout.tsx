@@ -6,8 +6,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'BooksNearby — Discover, Buy, Sell, Rent, Swap & Donate Books Near You',
-    template: '%s | BooksNearby',
+    default: 'BooksNearbyMe — Discover, Buy, Sell, Rent, Swap & Donate Books Near You',
+    template: '%s | BooksNearbyMe',
   },
   description:
     'Every book deserves another reader. Find fiction, non-fiction, academic, technical, and children’s books from readers in your neighborhood.',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'BooksNearby',
+    title: 'BooksNearbyMe',
     statusBarStyle: 'default',
   },
 };

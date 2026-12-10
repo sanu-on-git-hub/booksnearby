@@ -10,7 +10,7 @@ export default function CommunityStandardsPage() {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="text-3xl font-bold text-navy">Community Standards</h1>
       <p className="mt-2 text-sm text-muted">
-        Rules that keep BooksNearby safe, lawful, and helpful for all readers.
+        Rules that keep BooksNearbyMe safe, lawful, and helpful for all readers.
       </p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-navy-soft">

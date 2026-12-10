@@ -258,7 +258,7 @@ async function BookDetailContent({ params }: { params: Promise<{ id: string }> }
           <p className="mt-3 flex items-start gap-1.5 text-xs text-muted">
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
             Meet in a daylight public place and inspect the book before paying or swapping.
-            BooksNearby does not hold funds or guarantee transactions.
+            BooksNearbyMe does not hold funds or guarantee transactions.
           </p>
         </div>
 

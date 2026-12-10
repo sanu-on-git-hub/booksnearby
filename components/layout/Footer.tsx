@@ -51,7 +51,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               <li>
                 <Link href="/about" className="hover:text-white">
-                  About BooksNearby
+                  About BooksNearbyMe
                 </Link>
               </li>
               <li>
@@ -100,7 +100,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>© 2026 BooksNearby (Working name). All readers welcome.</p>
+          <p>© 2026 BooksNearbyMe (Working name). All readers welcome.</p>
           <p>
             Support:{' '}
             <a href={SUPPORT_MAILTO} className="text-slate-200 underline hover:text-white">

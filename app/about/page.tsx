@@ -3,20 +3,20 @@ import Link from 'next/link';
 import { BookOpen, MapPin, Repeat, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About BooksNearby',
+  title: 'About BooksNearbyMe',
 };
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-        About BooksNearby
+        About BooksNearbyMe
       </span>
       <h1 className="mt-2 text-3xl font-bold text-navy">
         Every book deserves another reader.
       </h1>
       <p className="mt-3 text-base leading-relaxed text-navy-soft">
-        BooksNearby is a local book marketplace and discovery platform built for all readers—whether
+        BooksNearbyMe is a local book marketplace and discovery platform built for all readers—whether
         you read fiction, biographies, technical manuals, children&apos;s picture books, or
         academic textbooks.
       </p>

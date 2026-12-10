@@ -65,7 +65,7 @@ async function PublicSellerContent({ params }: { params: Promise<{ id: string }>
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
               <ShieldCheck className="h-4 w-4" />
-              BooksNearby Reader
+              BooksNearbyMe Reader
             </span>
             <h1 className="mt-1 text-2xl font-bold text-navy">{profile.display_name}</h1>
             {(profile.neighborhood || profile.city) && (

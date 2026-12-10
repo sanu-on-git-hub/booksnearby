@@ -1,4 +1,4 @@
-# BooksNearby
+# BooksNearbyMe
 
 > **Every book deserves another reader.** *(Working name — check domain, trademark, and handle availability before public launch.)*  
 > A local book marketplace and discovery platform where readers buy, sell, rent, swap, donate, and request books nearby.

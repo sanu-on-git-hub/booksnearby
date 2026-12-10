@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: 'Does BooksNearby charge a listing fee or commission?',
+    q: 'Does BooksNearbyMe charge a listing fee or commission?',
     a: 'Listing books to buy, rent, swap, or donate is free. Payments and swaps happen directly between readers in person.',
   },
   {
-    q: 'Does BooksNearby hold rental deposits or escrow?',
-    a: 'No. BooksNearby does not hold money or guarantee transactions. Any rental fee or refundable deposit is agreed and settled directly between the owner and renter.',
+    q: 'Does BooksNearbyMe hold rental deposits or escrow?',
+    a: 'No. BooksNearbyMe does not hold money or guarantee transactions. Any rental fee or refundable deposit is agreed and settled directly between the owner and renter.',
   },
   {
     q: 'Is my home address visible to other users?',
