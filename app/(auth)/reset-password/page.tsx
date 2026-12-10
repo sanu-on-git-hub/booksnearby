@@ -5,12 +5,14 @@ import { UpdatePasswordForm } from '@/components/forms/UpdatePasswordForm';
 import { getSupabaseConfig } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Reset Password',
 };
 
 async function ResetPasswordLoader() {
-  const { isConfigured } = getSupabaseConfig();
+  const { isConfigured, url, anonKey } = getSupabaseConfig();
   const supabase = await createClient();
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
 
@@ -18,7 +20,14 @@ async function ResetPasswordLoader() {
     return <UpdatePasswordForm />;
   }
 
-  return <AuthForm mode="reset" isConfigured={isConfigured} />;
+  return (
+    <AuthForm
+      mode="reset"
+      isConfigured={isConfigured}
+      supabaseUrl={url}
+      supabaseAnonKey={anonKey}
+    />
+  );
 }
 
 export default function ResetPasswordPage() {

@@ -11,9 +11,16 @@ import { loginSchema, resetRequestSchema, signupSchema } from '@/lib/validation/
 interface AuthFormProps {
   mode: 'login' | 'signup' | 'reset';
   isConfigured: boolean;
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
 }
 
-export function AuthForm({ mode, isConfigured }: AuthFormProps) {
+export function AuthForm({
+  mode,
+  isConfigured,
+  supabaseUrl,
+  supabaseAnonKey,
+}: AuthFormProps) {
   const router = useRouter();
   const [displayName, setDisplayName] = useState('');
   const [city, setCity] = useState('');
@@ -49,7 +56,7 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
         }
       }
 
-      const supabase = createClient();
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
       if (mode === 'login') {
         const parsed = loginSchema.safeParse({ email, password });
@@ -70,7 +77,7 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
           setError(parsed.error.issues[0]?.message ?? 'Invalid signup details');
           return;
         }
-        const { error: signUpError } = await supabase.auth.signUp({
+        const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: parsed.data.email,
           password: parsed.data.password,
           options: {
@@ -83,6 +90,11 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
         });
         if (signUpError) {
           setError(signUpError.message);
+          return;
+        }
+        if (signUpData.session) {
+          router.push('/marketplace');
+          router.refresh();
           return;
         }
         setSuccess(
