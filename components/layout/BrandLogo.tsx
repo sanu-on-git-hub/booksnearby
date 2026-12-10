@@ -13,12 +13,20 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <Link href="/" className={`inline-flex items-center gap-2.5 group ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/icon-192.png"
-        alt="BooksNearby logo"
-        className="h-10 w-10 rounded-xl shadow-xs ring-1 ring-black/5 transition-transform group-hover:scale-105"
-      />
+      <span
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${
+          darkText
+            ? 'bg-red-50/80 p-1 ring-1 ring-red-200/70'
+            : 'bg-white p-1 shadow-xs'
+        }`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand-logo.png?v=3"
+          alt="BooksNearby logo"
+          className="h-full w-full object-contain"
+        />
+      </span>
       <span className="flex flex-col leading-none">
         <span
           className={`text-xl font-extrabold tracking-tight ${
@@ -28,7 +36,11 @@ export function BrandLogo({
           Books<span className="text-primary">Nearby</span>
         </span>
         {showTagline && (
-          <span className={`mt-0.5 text-[10px] font-medium ${darkText ? 'text-muted' : 'text-slate-300'}`}>
+          <span
+            className={`mt-0.5 text-[10px] font-medium ${
+              darkText ? 'text-muted' : 'text-slate-300'
+            }`}
+          >
             Find · Buy · Sell · Rent · Exchange
           </span>
         )}

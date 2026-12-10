@@ -24,7 +24,7 @@ export function TrendingSection({
       : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <div className="rounded-3xl border border-orange-200/80 bg-gradient-to-br from-orange-50/70 via-surface to-sky-50/40 p-5 sm:p-6">
+    <div className="rounded-3xl border border-red-200/80 bg-gradient-to-br from-red-50/70 via-surface to-rose-50/30 p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-xs">

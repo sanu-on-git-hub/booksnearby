@@ -50,7 +50,7 @@ export function BookCard({ listing, isPreview = false }: BookCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
       <Link
         href={`/books/${listing.id}`}
-        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50/60 via-stone-50 to-sky-50/70 p-5"
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-red-50/50 via-stone-50 to-rose-50/40 p-5"
       >
         {listing.primary_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element

@@ -14,7 +14,7 @@ export function ListingGallery({ title, images, subtitle }: ListingGalleryProps)
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-sky-50 via-orange-50/50 to-amber-50/40 p-8 text-center">
+      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-red-50/60 via-stone-50 to-rose-50/50 p-8 text-center">
         <BookOpen className="h-14 w-14 text-primary/70" />
         <p className="mt-3 text-sm font-semibold text-navy">{title}</p>
         {subtitle && <p className="mt-1 text-xs text-muted">{subtitle}</p>}

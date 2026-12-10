@@ -34,7 +34,7 @@ const FEATURED_CATEGORY_CARDS = [
     subtitle: 'Habits, biographies & business',
     href: '/marketplace?category=Non-Fiction+%26+Self-Help',
     icon: Sparkles,
-    badgeClass: 'bg-orange-50 text-primary group-hover:bg-primary group-hover:text-white',
+    badgeClass: 'bg-red-50 text-primary group-hover:bg-primary group-hover:text-white',
   },
   {
     title: 'School (Class 1–12)',
@@ -69,7 +69,7 @@ const FEATURED_CATEGORY_CARDS = [
     subtitle: 'Trade finished reads locally',
     href: '/marketplace?type=swap',
     icon: Repeat,
-    badgeClass: 'bg-orange-50 text-primary group-hover:bg-primary group-hover:text-white',
+    badgeClass: 'bg-red-50 text-primary group-hover:bg-primary group-hover:text-white',
   },
   {
     title: 'Free / Donate',
@@ -103,12 +103,18 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-orange-50/80 via-sky-50/40 to-background">
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-red-50/75 via-rose-50/25 to-background">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-primary shadow-xs backdrop-blur-xs">
-              <Repeat className="h-3.5 w-3.5" />
-              Every book deserves another reader
+            <span className="inline-flex items-center gap-2 rounded-full border border-red-200/80 bg-white/90 px-4 py-1.5 text-xs font-semibold text-primary shadow-xs backdrop-blur-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand-logo.png?v=3"
+                alt=""
+                aria-hidden="true"
+                className="h-4 w-4 object-contain"
+              />
+              BooksNearby · Every book deserves another reader
             </span>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-navy sm:text-5xl sm:leading-[1.12]">
@@ -125,7 +131,7 @@ export default function HomePage() {
             <form
               action="/marketplace"
               method="GET"
-              className="mt-8 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-2 shadow-md sm:flex-row sm:items-center"
+              className="mt-8 flex flex-col gap-2 rounded-2xl border border-red-200/70 bg-surface p-2 shadow-lg shadow-red-950/[0.04] sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -388,7 +394,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6">
         <div className="flex flex-col justify-between gap-6 rounded-3xl bg-navy p-8 text-white shadow-md md:flex-row md:items-center md:p-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-300">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-300">
               <ShieldCheck className="h-4 w-4" />
               Trust, Safety &amp; Privacy
             </div>

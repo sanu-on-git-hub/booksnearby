@@ -13,11 +13,11 @@ export const metadata: Metadata = {
     'Every book deserves another reader. Find fiction, non-fiction, academic, technical, and children’s books from readers in your neighborhood.',
   icons: {
     icon: [
-      { url: '/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
-      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico?v=3', sizes: 'any' },
     ],
-    shortcut: '/favicon.ico?v=2',
-    apple: '/apple-icon.png?v=2',
+    shortcut: '/favicon.ico?v=3',
+    apple: '/apple-icon.png?v=3',
   },
   appleWebApp: {
     capable: true,
