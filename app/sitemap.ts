@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://booksnearby.pages.dev';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://booksnearby.workers.dev';
   const lastModified = new Date('2026-12-06T00:00:00.000Z');
 
   return [

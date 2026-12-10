@@ -19,7 +19,7 @@ export default function CommunityStandardsPage() {
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
             <li>Pirated PDFs, unauthorized digital copies, or photocopied textbooks.</li>
             <li>Counterfeit prints, stolen books, or items you do not lawfully own.</li>
-            <li>Fake &ldquo;Free / Donate&rdquo; listings that secretly demand payment in chat.</li>
+            <li>Misleading prices or bait-and-switch fees demanded privately in chat.</li>
             <li>Spam, duplicate listings, misleading condition grades, or review manipulation.</li>
             <li>Harassment, hate speech, threats, or off-platform phishing links.</li>
           </ul>

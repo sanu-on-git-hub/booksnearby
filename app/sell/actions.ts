@@ -28,7 +28,7 @@ function buildListingPayload(v: CreateListingInput, fuzzed: { lat: number; lng: 
     subject: v.subject || v.category,
     condition: v.condition,
     listing_type: v.listing_type,
-    sale_price: v.listing_type === 'donate' ? 0 : isSale ? v.sale_price : null,
+    sale_price: isSale ? v.sale_price : null,
     rental_price: isRent ? v.rental_price : null,
     rental_period_days: v.rental_period_days,
     deposit_amount: isRent ? v.deposit_amount : 0,
@@ -50,7 +50,7 @@ export async function createListingAction(
   if (!supabase) {
     return {
       ok: false,
-      error: 'Supabase is not configured. Add credentials in .env.local first.',
+      error: 'Publishing service is temporarily unavailable. Please try again later.',
     };
   }
 

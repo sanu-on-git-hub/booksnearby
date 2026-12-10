@@ -28,7 +28,6 @@ async function WantedBoardContent() {
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
 
   let requests: WantedRequestItem[] = [];
-  let isPreview = false;
 
   if (supabase) {
     const { data } = await supabase
@@ -52,20 +51,12 @@ async function WantedBoardContent() {
       } as WantedRequestItem;
     });
   } else {
-    isPreview = true;
     requests = SAMPLE_WANTED_REQUESTS;
   }
 
   return (
     <div className="space-y-8">
       <WantedRequestForm isConfigured={isConfigured} isAuthenticated={Boolean(user)} />
-
-      {isPreview && (
-        <div className="rounded-xl border border-emerald-200 bg-primary-soft/60 px-4 py-3 text-xs text-navy">
-          <strong>Preview mode:</strong> Showing sample wanted requests until Supabase is connected
-          in <code className="rounded bg-white px-1 py-0.5">.env.local</code>.
-        </div>
-      )}
 
       {requests.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-surface p-12 text-center">

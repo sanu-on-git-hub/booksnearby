@@ -50,7 +50,7 @@ export function WantedRequestForm({
     if (!isConfigured || !isAuthenticated) {
       setError(
         !isConfigured
-          ? 'Connect Supabase in .env.local to publish live wanted requests.'
+          ? 'Wanted request posting is temporarily unavailable. Please try again shortly.'
           : 'Please log in to post a wanted book request.',
       );
       return;

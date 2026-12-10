@@ -14,6 +14,10 @@ Set these in `.env.local` for local development and in **Cloudflare Dashboard â†
 | `SUPABASE_SERVICE_ROLE_KEY` | **Secret** | Recommended | Server-only key for account export/deletion cleanup (`lib/supabase/admin.ts`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Text | Optional | Cloudflare Turnstile site key for signup/login spam protection |
 | `TURNSTILE_SECRET_KEY` | **Secret** | Optional | Cloudflare Turnstile server secret |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | Text | Optional | Google AdSense publisher ID (e.g. `ca-pub-xxxxxxxxxxxxxxxx`) for Auto Ads, `ads.txt`, and `<AdSlot>` units |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HOME` | Text | Optional | Optional Google AdSense display slot ID on the homepage |
+| `NEXT_PUBLIC_ADSENSE_SLOT_FEED` | Text | Optional | Optional Google AdSense display slot ID on `/marketplace` and `/guides` |
+| `NEXT_PUBLIC_ADSENSE_SLOT_DETAIL` | Text | Optional | Optional Google AdSense display slot ID on `/books/[id]` |
 
 > Without Supabase keys configured, `/api/health` reports `mode: "preview"` and the site displays sample listings cleanly without crashing.
 

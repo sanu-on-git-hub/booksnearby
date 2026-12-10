@@ -3,7 +3,6 @@ import Link from 'next/link';
 import {
   BookOpen,
   Compass,
-  Gift,
   GraduationCap,
   Languages,
   Layers,
@@ -45,13 +44,6 @@ const TRANSACTION_CARDS = [
     icon: Repeat,
     tone: 'bg-amber-50 border-amber-200 text-amber-800',
   },
-  {
-    title: 'Free / Donate',
-    desc: 'Community giveaways with zero cost',
-    href: '/marketplace?type=donate',
-    icon: Gift,
-    tone: 'bg-purple-50 border-purple-200 text-purple-700',
-  },
 ];
 
 export default function CategoriesPage() {
@@ -71,7 +63,7 @@ export default function CategoriesPage() {
       {/* Ways to get books */}
       <section className="mt-8">
         <h2 className="text-lg font-bold text-navy">Ways to Exchange</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3 grid gap-4 sm:grid-cols-3">
           {TRANSACTION_CARDS.map((card) => {
             const Icon = card.icon;
             return (

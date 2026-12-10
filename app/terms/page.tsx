@@ -15,7 +15,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-navy">1. Intermediary Platform Role</h2>
           <p className="mt-2">
-            BooksNearbyMe connects local readers to buy, sell, rent, swap, and donate physical books.
+            BooksNearbyMe connects local readers to buy, sell, rent, and swap physical books.
             BooksNearbyMe does not process payments, hold escrow, insure rental deposits, or
             guarantee any transaction or listing accuracy.
           </p>
@@ -25,7 +25,7 @@ export default function TermsPage() {
           <h2 className="text-lg font-semibold text-navy">2. Lawful Physical Books Only</h2>
           <p className="mt-2">
             You may list only physical books you lawfully own or are authorized to lend/sell.
-            Pirated digital files, counterfeit prints, stolen goods, and deceptive donation
+            Pirated digital files, counterfeit prints, stolen goods, and deceptive price
             listings are strictly prohibited.
           </p>
         </section>

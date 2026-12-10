@@ -47,7 +47,7 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
   const [lng, setLng] = useState(CITY_COORDINATES.Pune.lng);
   const [radiusKm, setRadiusKm] = useState(15);
   const [query, setQuery] = useState(initialQuery);
-  const [type, setType] = useState<'all' | 'sale' | 'rent' | 'swap' | 'donate'>('all');
+  const [type, setType] = useState<'all' | 'sale' | 'rent' | 'swap'>('all');
   const [category, setCategory] = useState('');
   const [classGrade, setClassGrade] = useState('');
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
@@ -106,12 +106,32 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
     setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of ${place.label}`);
   }
 
+  async function handleMapPick(nextLat: number, nextLng: number) {
+    setLat(nextLat);
+    setLng(nextLng);
+    setLocationNote(`Updating books within ${formatRadiusText(radiusKm)} of selected pin...`);
+    try {
+      const res = await fetch(`/api/geocode?lat=${nextLat}&lng=${nextLng}`);
+      const json = (await res.json()) as { place?: GeocodePlace };
+      if (json.place) {
+        setSelectedCity(json.place.city);
+        setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of ${json.place.label}`);
+        return;
+      }
+    } catch {
+      // Fallback label below
+    }
+    setLocationNote(
+      `Showing books within ${formatRadiusText(radiusKm)} of pin (${nextLat.toFixed(4)}, ${nextLng.toFixed(4)})`,
+    );
+  }
+
   function detectGps() {
     if (!navigator.geolocation) {
-      setLocationNote('Browser geolocation unavailable — search a neighborhood or select a city.');
+      setLocationNote('Browser geolocation unavailable — search a neighborhood or click the map.');
       return;
     }
-    setLocationNote('Requesting approximate location...');
+    setLocationNote('Getting precise GPS location...');
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const nextLat = Number(pos.coords.latitude.toFixed(5));
@@ -124,19 +144,19 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
           if (json.place) {
             setSelectedCity(json.place.city);
             setLocationNote(
-              `Showing books within ${formatRadiusText(radiusKm)} of ${json.place.label}`,
+              `Showing books within ${formatRadiusText(radiusKm)} of ${json.place.label} (±${Math.round(pos.coords.accuracy)} m GPS)`,
             );
             return;
           }
         } catch {
           // Keep generic label below
         }
-        setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of your current location`);
+        setLocationNote(`Showing books within ${formatRadiusText(radiusKm)} of your GPS location`);
       },
       () => {
-        setLocationNote('Location access denied — search an area or use city selector.');
+        setLocationNote('Location access denied — search an area, click the map, or pick a city.');
       },
-      { enableHighAccuracy: false, timeout: 8000 },
+      { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 },
     );
   }
 
@@ -231,16 +251,13 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
           <select
             aria-label="Listing type"
             value={type}
-            onChange={(e) =>
-              setType(e.target.value as 'all' | 'sale' | 'rent' | 'swap' | 'donate')
-            }
+            onChange={(e) => setType(e.target.value as 'all' | 'sale' | 'rent' | 'swap')}
             className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-navy focus:border-primary focus:outline-none"
           >
-            <option value="all">Buy, Rent, Swap &amp; Free</option>
+            <option value="all">Buy, Rent &amp; Swap</option>
             <option value="sale">For Sale Only</option>
             <option value="rent">For Rent Only</option>
             <option value="swap">Swap / Exchange</option>
-            <option value="donate">Free / Donate</option>
           </select>
 
           <select
@@ -277,11 +294,6 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
             <MapPin className="h-3.5 w-3.5 text-primary" />
             {locationNote}
           </span>
-          {isPreview && (
-            <span className="rounded-full bg-primary-soft px-2.5 py-0.5 font-semibold text-primary">
-              Preview Mode
-            </span>
-          )}
         </div>
       </div>
 
@@ -296,6 +308,7 @@ export function NearbyExplorer({ initialQuery = '' }: { initialQuery?: string })
           centerLng={lng}
           radiusKm={radiusKm}
           listings={listings}
+          onLocationPick={handleMapPick}
         />
       ) : listings.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-surface p-12 text-center">

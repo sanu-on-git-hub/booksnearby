@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const LISTING_CONDITIONS = ['new', 'new_like', 'good', 'fair', 'poor'] as const;
-export const LISTING_TYPES = ['sale', 'rent', 'both', 'swap', 'donate'] as const;
+export const LISTING_TYPES = ['sale', 'rent', 'both', 'swap'] as const;
 export const PICKUP_DELIVERY_OPTIONS = ['pickup', 'delivery', 'both'] as const;
 
 export const BOOK_CATEGORIES = [

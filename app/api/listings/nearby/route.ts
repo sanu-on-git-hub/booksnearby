@@ -10,7 +10,7 @@ const nearbyQuerySchema = z.object({
   lng: z.coerce.number().min(-180).max(180),
   radius_km: z.coerce.number().min(0.25).max(200).default(15),
   q: z.string().trim().max(120).optional(),
-  type: z.enum(['all', 'sale', 'rent', 'swap', 'donate']).default('all'),
+  type: z.enum(['all', 'sale', 'rent', 'swap']).default('all'),
   category: z.string().trim().max(80).optional(),
   class_grade: z.string().trim().max(80).optional(),
 });

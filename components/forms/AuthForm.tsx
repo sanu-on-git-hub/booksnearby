@@ -30,9 +30,7 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
     setSuccess(null);
 
     if (!isConfigured) {
-      setError(
-        'Supabase credentials are not configured yet. Copy .env.example to .env.local and add your project URL & anon key.',
-      );
+      setError('Account sign-in is temporarily unavailable. Please try again in a moment.');
       return;
     }
 
@@ -131,11 +129,7 @@ export function AuthForm({ mode, isConfigured }: AuthFormProps) {
       {!isConfigured && (
         <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <span>
-            <strong>Setup note:</strong> Add your Supabase URL &amp; anon key in{' '}
-            <code className="rounded bg-amber-100 px-1 py-0.5">.env.local</code> to enable live
-            authentication.
-          </span>
+          <span>Sign-in is temporarily unavailable while maintenance completes.</span>
         </div>
       )}
 

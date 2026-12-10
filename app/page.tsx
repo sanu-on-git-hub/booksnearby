@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { BookCard } from '@/components/books/BookCard';
 import { TrendingSection } from '@/components/books/TrendingSection';
+import { AdSlot } from '@/components/ads/AdSlot';
+import { ADSENSE_SLOT_HOME } from '@/lib/config/site';
 import { SAMPLE_LISTINGS, SAMPLE_WANTED_REQUESTS } from '@/lib/data/sample-listings';
 import { getTrendingListings } from '@/lib/data/trending';
 
@@ -72,10 +74,10 @@ const FEATURED_CATEGORY_CARDS = [
     badgeClass: 'bg-red-50 text-primary group-hover:bg-primary group-hover:text-white',
   },
   {
-    title: 'Free / Donate',
-    subtitle: 'Zero-cost community giveaways',
-    href: '/marketplace?type=donate',
-    icon: Gift,
+    title: 'Rent Books',
+    subtitle: 'Borrow textbooks & reads monthly',
+    href: '/marketplace?type=rent',
+    icon: BookCopy,
     badgeClass: 'bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white',
   },
 ];
@@ -123,7 +125,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Discover books to buy, rent, swap, or donate near you—across fiction, self-help,
+              Discover books to buy, rent, or swap near you—across fiction, self-help,
               school classes, competitive exams, children&apos;s stories, and technical guides.
             </p>
 
@@ -219,6 +221,8 @@ export default function HomePage() {
           </Link>
         </div>
 
+        <AdSlot slot={ADSENSE_SLOT_HOME} />
+
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURED_CATEGORY_CARDS.map((card) => {
             const Icon = card.icon;
@@ -245,13 +249,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Sample Catalog */}
+      {/* Featured Shelf */}
       <section className="border-y border-border bg-stone-50/70">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Sample Preview
+                Featured Shelf
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-navy">
                 Recently added books across genres &amp; classes
@@ -299,7 +303,7 @@ export default function HomePage() {
             {
               step: '01',
               title: 'Photo & Grade',
-              desc: 'Upload photos (EXIF GPS stripped automatically), pick a condition grade, and choose Sell, Rent, Swap, or Donate.',
+              desc: 'Upload photos (EXIF GPS stripped automatically), pick a condition grade, and choose Sell, Rent, or Swap.',
               icon: Upload,
             },
             {

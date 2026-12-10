@@ -1,5 +1,5 @@
 export type ListingCondition = 'new' | 'new_like' | 'good' | 'fair' | 'poor';
-export type ListingType = 'sale' | 'rent' | 'both' | 'swap' | 'donate';
+export type ListingType = 'sale' | 'rent' | 'both' | 'swap';
 export type PickupDeliveryOption = 'pickup' | 'delivery' | 'both';
 export type ListingStatus =
   | 'draft'
@@ -90,7 +90,6 @@ export const LISTING_TYPE_LABELS: Record<ListingType, string> = {
   rent: 'For Rent',
   both: 'Buy or Rent',
   swap: 'Swap',
-  donate: 'Free / Donate',
 };
 
 export const PICKUP_DELIVERY_LABELS: Record<PickupDeliveryOption, string> = {

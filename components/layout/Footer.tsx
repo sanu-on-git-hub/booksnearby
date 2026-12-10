@@ -10,8 +10,8 @@ export function Footer() {
           <div>
             <BrandLogo darkText={false} />
             <p className="mt-3 max-w-xs text-sm text-slate-400">
-              Every book deserves another reader. A local marketplace to buy, sell, rent, swap,
-              and donate books near you.
+              Every book deserves another reader. A local marketplace to buy, sell, rent, and swap
+              books near you.
             </p>
           </div>
 

@@ -75,7 +75,7 @@ export default function SellPage({
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-navy sm:text-3xl">List a Book</h1>
         <p className="mt-1 text-sm text-muted">
-          Sell, rent, swap, or donate books to readers in your neighborhood.
+          Sell, rent, or swap books with readers in your neighborhood.
         </p>
       </div>
 

@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ArrowLeft, MapPin, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { ListingActions } from '@/components/books/ListingActions';
 import { ListingGallery } from '@/components/books/ListingGallery';
+import { ADSENSE_SLOT_DETAIL } from '@/lib/config/site';
 import { SAMPLE_LISTINGS } from '@/lib/data/sample-listings';
 import { formatINR } from '@/lib/location/privacy';
 import { createClient } from '@/lib/supabase/server';
@@ -59,13 +61,6 @@ function PriceSummary({
           <p className="text-xs font-medium text-muted">Exchange / Swap</p>
           <p className="text-xl font-bold text-primary">Open to Book Swap</p>
           {swapPreferences && <p className="mt-1 text-xs text-navy-soft">{swapPreferences}</p>}
-        </div>
-      )}
-      {listingType === 'donate' && (
-        <div>
-          <p className="text-xs font-medium text-muted">Community Donation</p>
-          <p className="text-2xl font-bold text-primary">Free</p>
-          <p className="text-xs text-muted">Available to a reader who will enjoy or use it.</p>
         </div>
       )}
     </div>
@@ -368,6 +363,8 @@ export default function BookDetailPage({ params }: { params: Promise<{ id: strin
       >
         <BookDetailContent params={params} />
       </Suspense>
+
+      <AdSlot slot={ADSENSE_SLOT_DETAIL} />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpenCheck, CheckSquare, ShieldCheck } from 'lucide-react';
+import { AdSlot } from '@/components/ads/AdSlot';
+import { ADSENSE_SLOT_FEED } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Reader Guides',
@@ -84,6 +86,8 @@ export default function GuidesPage() {
           List a Book
         </Link>
       </div>
+
+      <AdSlot slot={ADSENSE_SLOT_FEED} />
     </div>
   );
 }

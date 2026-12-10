@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { Compass, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { BookCard } from '@/components/books/BookCard';
 import { TrendingSection } from '@/components/books/TrendingSection';
+import { ADSENSE_SLOT_FEED } from '@/lib/config/site';
 import { SAMPLE_LISTINGS } from '@/lib/data/sample-listings';
 import { getTrendingListings } from '@/lib/data/trending';
 import { createClient } from '@/lib/supabase/server';
@@ -354,7 +356,7 @@ async function MarketplaceContent({
       if (condition && item.condition !== condition) {
         return false;
       }
-      if (maxPrice !== null && item.listing_type !== 'donate') {
+      if (maxPrice !== null) {
         const effective = item.sale_price ?? item.rental_price ?? 0;
         if (effective > maxPrice) return false;
       }
@@ -416,7 +418,6 @@ async function MarketplaceContent({
               { id: 'sale', label: 'Buy' },
               { id: 'rent', label: 'Rent' },
               { id: 'swap', label: 'Swap' },
-              { id: 'donate', label: 'Free / Donate' },
             ] as const
           ).map((tab) => {
             const active = type === tab.id;
@@ -439,7 +440,6 @@ async function MarketplaceContent({
         <p className="text-xs font-medium text-muted">
           Showing <span className="font-bold text-navy">{listings.length}</span>{' '}
           {listings.length === 1 ? 'book' : 'books'}
-          {isSampleMode ? ' (Preview catalog)' : ''}
         </p>
       </div>
 
@@ -515,16 +515,6 @@ async function MarketplaceContent({
             </div>
           )}
 
-          {isSampleMode && (
-            <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-red-200/80 bg-red-50/70 px-4 py-2.5 text-xs text-navy">
-              <span>
-                <strong>Sample Preview:</strong> Connect your Supabase project in{' '}
-                <code className="rounded bg-white px-1 py-0.5">.env.local</code> to load live
-                reader listings.
-              </span>
-            </div>
-          )}
-
           {listings.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border bg-surface p-12 text-center">
               <p className="text-base font-bold text-navy">No matching books found</p>
@@ -553,6 +543,8 @@ async function MarketplaceContent({
                   <BookCard key={item.id} listing={item} isPreview={isSampleMode} />
                 ))}
               </div>
+
+              <AdSlot slot={ADSENSE_SLOT_FEED} />
 
               {!isSampleMode && (page > 1 || listings.length === PAGE_SIZE) && (
                 <div className="mt-8 flex items-center justify-center gap-3">

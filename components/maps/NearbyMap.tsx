@@ -13,6 +13,7 @@ interface NearbyMapProps {
   listings: BookListingCard[];
   heightClass?: string;
   caption?: string;
+  onLocationPick?: (lat: number, lng: number) => void;
 }
 
 function escapeHtml(text: string): string {
@@ -25,7 +26,6 @@ function escapeHtml(text: string): string {
 }
 
 function getPopupPriceLabel(item: BookListingCard): string {
-  if (item.listing_type === 'donate') return 'Free (Donate)';
   if (item.listing_type === 'swap') return 'Swap / Trade';
   if (item.sale_price !== null) return formatINR(item.sale_price);
   if (item.rental_price !== null) return `${formatINR(item.rental_price)} / ${item.rental_period_days}d`;
@@ -38,26 +38,41 @@ export function NearbyMap({
   radiusKm,
   listings,
   heightClass = 'h-[420px]',
-  caption = 'Pins represent approximate neighborhoods (~400m fuzzed) to protect reader privacy.',
+  caption = 'Click anywhere on the map to move your pickup/search pin. Public landmark coordinates stay accurate within ~50 m.',
+  onLocationPick,
 }: NearbyMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const onPickRef = useRef(onLocationPick);
+
+  useEffect(() => {
+    onPickRef.current = onLocationPick;
+  }, [onLocationPick]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const map = L.map(containerRef.current, {
       center: [centerLat, centerLng],
-      zoom: 12,
+      zoom: 13,
       scrollWheelZoom: false,
     });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 18,
+      maxZoom: 19,
     }).addTo(map);
+
+    map.on('click', (ev: L.LeafletMouseEvent) => {
+      if (onPickRef.current) {
+        onPickRef.current(
+          Number(ev.latlng.lat.toFixed(5)),
+          Number(ev.latlng.lng.toFixed(5)),
+        );
+      }
+    });
 
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -77,7 +92,7 @@ export function NearbyMap({
 
     group.clearLayers();
 
-    // User search radius circle
+    // User search / pickup radius circle
     L.circle([centerLat, centerLng], {
       radius: radiusKm * 1000,
       color: '#dc2626',
@@ -87,18 +102,18 @@ export function NearbyMap({
       dashArray: '4 4',
     }).addTo(group);
 
-    // Search origin pin
+    // Search / pickup origin pin
     L.circleMarker([centerLat, centerLng], {
-      radius: 7,
-      color: '#111827',
+      radius: 8,
+      color: '#ffffff',
       fillColor: '#111827',
       fillOpacity: 1,
-      weight: 2,
+      weight: 2.5,
     })
-      .bindPopup('<strong>Selected search area</strong>')
+      .bindPopup('<strong>Selected location pin</strong>')
       .addTo(group);
 
-    // Approximate book area markers (fuzzed coordinates)
+    // Nearby book area markers
     listings.forEach((item) => {
       if (item.lat == null || item.lng == null) return;
       const priceLabel = getPopupPriceLabel(item);
@@ -123,13 +138,27 @@ export function NearbyMap({
         .addTo(group);
     });
 
-    const zoom = radiusKm <= 2 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 15 ? 12 : radiusKm <= 35 ? 11 : 10;
+    const zoom =
+      radiusKm <= 0.6
+        ? 15
+        : radiusKm <= 2
+          ? 14
+          : radiusKm <= 5
+            ? 13
+            : radiusKm <= 15
+              ? 12
+              : radiusKm <= 35
+                ? 11
+                : 10;
     map.setView([centerLat, centerLng], zoom);
   }, [centerLat, centerLng, radiusKm, listings]);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-surface">
-      <div ref={containerRef} className={`${heightClass} w-full z-0`} />
+      <div
+        ref={containerRef}
+        className={`${heightClass} w-full z-0 ${onLocationPick ? 'cursor-crosshair' : ''}`}
+      />
       <div className="border-t border-border bg-background px-4 py-2 text-[11px] text-muted">
         {caption}
       </div>

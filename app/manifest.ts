@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'BooksNearbyMe — Find · Buy · Sell · Rent · Exchange',
     short_name: 'BooksNearbyMe',
     description:
-      'Every book deserves another reader. Discover books to buy, sell, rent, swap, or donate near you.',
+      'Every book deserves another reader. Discover books to buy, sell, rent, or swap near you.',
     start_url: '/',
     display: 'standalone',
     background_color: '#faf9f7',

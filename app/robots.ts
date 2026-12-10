@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://booksnearby.pages.dev';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://booksnearby.workers.dev';
 
   return {
     rules: [
@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
           '/community-standards',
           '/privacy',
           '/terms',
+          '/ads.txt',
         ],
         disallow: ['/admin', '/dashboard', '/messages', '/profile', '/api/'],
       },

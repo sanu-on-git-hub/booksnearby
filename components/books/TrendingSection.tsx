@@ -35,11 +35,6 @@ export function TrendingSection({
               <h2 className="text-lg font-extrabold tracking-tight text-navy sm:text-xl">
                 Trending Books
               </h2>
-              {isPreview && (
-                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-muted ring-1 ring-border">
-                  Sample
-                </span>
-              )}
             </div>
             <p className="text-xs text-muted">
               Most viewed and saved reads across genres and classes

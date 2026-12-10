@@ -18,7 +18,6 @@ const TYPE_BADGE_STYLES: Record<ListingType, string> = {
   rent: 'bg-sky-600/95 text-white',
   both: 'bg-navy/90 text-white',
   swap: 'bg-amber-500/95 text-white',
-  donate: 'bg-emerald-600/95 text-white',
 };
 
 const COVER_ACCENTS = [
@@ -40,8 +39,6 @@ export function BookCard({ listing, isPreview = false }: BookCardProps) {
     primaryPrice = `${formatINR(listing.rental_price)}/${listing.rental_period_days}d`;
   } else if (listing.listing_type === 'swap') {
     primaryPrice = 'Swap';
-  } else if (listing.listing_type === 'donate') {
-    primaryPrice = 'Free';
   }
 
   const coverGradient = getCoverGradient(listing.title);
@@ -84,12 +81,6 @@ export function BookCard({ listing, isPreview = false }: BookCardProps) {
         >
           {LISTING_TYPE_LABELS[listing.listing_type]}
         </span>
-
-        {isPreview && (
-          <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-muted shadow-xs backdrop-blur-xs">
-            Sample
-          </span>
-        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-4">
@@ -120,11 +111,7 @@ export function BookCard({ listing, isPreview = false }: BookCardProps) {
           <div className="flex items-baseline justify-between gap-2">
             <span
               className={`text-lg font-extrabold tracking-tight ${
-                listing.listing_type === 'donate'
-                  ? 'text-emerald-700'
-                  : listing.listing_type === 'swap'
-                    ? 'text-amber-700'
-                    : 'text-navy'
+                listing.listing_type === 'swap' ? 'text-amber-700' : 'text-navy'
               }`}
             >
               {primaryPrice}

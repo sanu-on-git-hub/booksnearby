@@ -65,7 +65,7 @@ export async function deleteAccountAction(confirmation: string) {
     return {
       ok: false,
       error:
-        'Account deletion requires SUPABASE_SERVICE_ROLE_KEY on the server. Contact support or add the key in .env.local.',
+        'Automated account deletion is temporarily unavailable. Email xyz733954@gmail.com to delete your account.',
     };
   }
 

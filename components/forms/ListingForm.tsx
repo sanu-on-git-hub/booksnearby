@@ -82,7 +82,6 @@ const TRANSACTION_CARDS: {
   { id: 'rent', title: 'Rent / Lend', hint: 'Monthly fee + optional deposit' },
   { id: 'both', title: 'Sell or Rent', hint: 'Give readers either choice' },
   { id: 'swap', title: 'Swap', hint: 'Trade for another book' },
-  { id: 'donate', title: 'Donate (Free)', hint: 'Give away for ₹0' },
 ];
 
 const ListingAreaMap = dynamic(
@@ -220,15 +219,34 @@ export function ListingForm({
     setPickupArea(place.area);
     setLat(place.lat);
     setLng(place.lng);
-    setGpsStatus(`Selected "${place.label}" — saved coordinates will be fuzzed (~400m) for privacy.`);
+    setGpsStatus(`Selected "${place.label}" — pickup pin updated accurately.`);
+  }
+
+  async function handleMapPinPick(nextLat: number, nextLng: number) {
+    setLat(nextLat);
+    setLng(nextLng);
+    setGpsStatus('Updating neighborhood details for selected map pin...');
+    try {
+      const res = await fetch(`/api/geocode?lat=${nextLat}&lng=${nextLng}`);
+      const json = (await res.json()) as { place?: GeocodePlace };
+      if (json.place) {
+        setCity(json.place.city);
+        setPickupArea(json.place.area);
+        setGpsStatus(`Pinned "${json.place.label}" for accurate nearby matching.`);
+        return;
+      }
+    } catch {
+      // Keep coordinates
+    }
+    setGpsStatus(`Pinned coordinates (${nextLat.toFixed(4)}, ${nextLng.toFixed(4)}).`);
   }
 
   function detectLocation() {
     if (!navigator.geolocation) {
-      setGpsStatus('Geolocation is not supported by your browser. Search your area below.');
+      setGpsStatus('Geolocation is not supported by your browser. Search or click the map below.');
       return;
     }
-    setGpsStatus('Detecting approximate location...');
+    setGpsStatus('Getting accurate GPS location...');
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const nextLat = Number(pos.coords.latitude.toFixed(5));
@@ -242,31 +260,31 @@ export function ListingForm({
             setCity(json.place.city);
             setPickupArea(json.place.area);
             setGpsStatus(
-              `Detected "${json.place.label}". Exact coordinates will be fuzzed (~400m) for privacy.`,
+              `GPS locked on "${json.place.label}" (±${Math.round(pos.coords.accuracy)} m accuracy).`,
             );
             return;
           }
         } catch {
           // Keep coordinates only
         }
-        setGpsStatus('Location captured. Exact coordinates will be fuzzed (~400m) for privacy.');
+        setGpsStatus(`Location captured (±${Math.round(pos.coords.accuracy)} m accuracy).`);
       },
       () => {
-        setGpsStatus('Location permission denied. Search your neighborhood or enter your city below.');
+        setGpsStatus('Location permission denied. Search your public meetup spot or click the map below.');
       },
-      { enableHighAccuracy: false, timeout: 8000 },
+      { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 },
     );
   }
 
   async function handleSubmit(status: 'active' | 'draft') {
     setError(null);
 
-    if (!isConfigured || !userId) {
-      setError(
-        !isConfigured
-          ? 'Supabase is not configured yet. Connect .env.local to publish live listings.'
-          : 'Please log in before publishing a listing.',
-      );
+    if (!isConfigured) {
+      setError('Account sign-in and publishing are temporarily unavailable. Please try again shortly.');
+      return;
+    }
+    if (!userId) {
+      setError('Please log in before publishing a listing.');
       return;
     }
 
@@ -314,11 +332,7 @@ export function ListingForm({
         condition,
         listing_type: listingType,
         sale_price:
-          listingType === 'donate'
-            ? 0
-            : listingType === 'sale' || listingType === 'both'
-              ? Number(salePrice) || 0
-              : null,
+          listingType === 'sale' || listingType === 'both' ? Number(salePrice) || 0 : null,
         rental_price:
           listingType === 'rent' || listingType === 'both' ? Number(rentalPrice) || 0 : null,
         rental_period_days: Number(rentalDays) || 30,
@@ -357,16 +371,6 @@ export function ListingForm({
 
   return (
     <div className="space-y-6">
-      {!isConfigured && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <span>
-            <strong>Preview mode:</strong> Test photo compression (with EXIF GPS stripping),
-            categories, classes, and card preview below. Add Supabase credentials in{' '}
-            <code className="rounded bg-amber-100 px-1 py-0.5">.env.local</code> to publish live.
-          </span>
-        </div>
-      )}
 
       {error && (
         <div
@@ -792,12 +796,6 @@ export function ListingForm({
             </div>
           )}
 
-          {listingType === 'donate' && (
-            <div className="sm:col-span-2 lg:col-span-3 flex items-center rounded-xl border border-emerald-200 bg-primary-soft/50 px-4 py-3 text-xs font-medium text-navy">
-              Free Donation — no payment may be demanded for donation listings.
-            </div>
-          )}
-
           <div>
             <label htmlFor="qty" className="block text-sm font-medium text-navy">
               Copies Available
@@ -906,10 +904,11 @@ export function ListingForm({
           <ListingAreaMap
             centerLat={lat}
             centerLng={lng}
-            radiusKm={2}
+            radiusKm={0.5}
             listings={[]}
-            heightClass="h-[220px]"
-            caption="Approximate pickup zone preview — your exact address is never published."
+            heightClass="h-[240px]"
+            onLocationPick={handleMapPinPick}
+            caption="Click on the map to adjust your public meetup pin (e.g. metro station, bookstore, or college gate). Circle shows the 500 m nearby match radius."
           />
         </div>
       </section>
@@ -938,11 +937,7 @@ export function ListingForm({
                 condition,
                 listing_type: listingType,
                 sale_price:
-                  listingType === 'donate'
-                    ? 0
-                    : listingType === 'sale' || listingType === 'both'
-                      ? Number(salePrice) || 0
-                      : null,
+                  listingType === 'sale' || listingType === 'both' ? Number(salePrice) || 0 : null,
                 rental_price:
                   listingType === 'rent' || listingType === 'both'
                     ? Number(rentalPrice) || 0

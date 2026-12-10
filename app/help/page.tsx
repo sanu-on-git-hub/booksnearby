@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'Does BooksNearbyMe charge a listing fee or commission?',
-    a: 'Listing books to buy, rent, swap, or donate is free. Payments and swaps happen directly between readers in person.',
+    a: 'Listing books to buy, rent, or swap is free. Payments and swaps happen directly between readers in person.',
   },
   {
     q: 'Does BooksNearbyMe hold rental deposits or escrow?',

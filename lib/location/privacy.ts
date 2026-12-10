@@ -1,10 +1,10 @@
 /**
- * Fuzzes exact coordinates by ~300-450 meters so public listings
- * never expose a student's exact home or hostel address.
+ * Applies a light ~30-40 meter neighborhood offset so listing pins stay
+ * accurate for 500 m / 1 km distance searches without exposing exact house numbers.
  */
 export function fuzzCoordinates(lat: number, lng: number): { lat: number; lng: number } {
-  const latOffset = (Math.random() - 0.5) * 0.006; // ~ +/- 330m
-  const lngOffset = (Math.random() - 0.5) * 0.006;
+  const latOffset = (Math.random() - 0.5) * 0.0006; // ~ +/- 33m
+  const lngOffset = (Math.random() - 0.5) * 0.0006;
   return {
     lat: Number((lat + latOffset).toFixed(5)),
     lng: Number((lng + lngOffset).toFixed(5)),
@@ -14,7 +14,7 @@ export function fuzzCoordinates(lat: number, lng: number): { lat: number; lng: n
 export function formatDistanceKm(km: number | null | undefined): string {
   if (km === null || km === undefined) return 'Nearby';
   if (km < 1) {
-    return `${Math.max(100, Math.round(km * 1000))} m away`;
+    return `${Math.max(50, Math.round(km * 1000))} m away`;
   }
   return `${km.toFixed(1)} km away`;
 }

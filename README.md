@@ -1,7 +1,7 @@
 # BooksNearbyMe
 
 > **Every book deserves another reader.** *(Working name — check domain, trademark, and handle availability before public launch.)*  
-> A local book marketplace and discovery platform where readers buy, sell, rent, swap, donate, and request books nearby.
+> A local book marketplace and discovery platform where readers buy, sell, rent, swap, and request books nearby.
 
 ## Stack
 - **Frontend & SSR:** Next.js (App Router) + TypeScript + Tailwind CSS
@@ -37,7 +37,7 @@
 
 ## Core Routes
 - `/` — Home page, search, categories & wanted highlights
-- `/marketplace` — Browse & filter across all genres and Sell/Rent/Swap/Donate
+- `/marketplace` — Browse & filter across all genres and Sell/Rent/Swap
 - `/nearby` — PostGIS radius search + OpenStreetMap view
 - `/wanted` — Wanted book requests ("Books people are looking for")
 - `/sell` & `/books/[id]/edit` — Create & edit listings with EXIF-stripped photo compression

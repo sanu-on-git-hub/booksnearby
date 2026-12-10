@@ -13,8 +13,7 @@ async function ProfileLoader() {
   if (!supabase) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted">
-        Connect Supabase in <code className="rounded bg-slate-100 px-1">.env.local</code> to manage
-        your profile.
+        Account profile management is temporarily unavailable. Please try again shortly.
       </div>
     );
   }

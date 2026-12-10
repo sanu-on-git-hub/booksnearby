@@ -20,16 +20,15 @@ async function DashboardContent() {
   if (!supabase) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-8 text-center">
-        <h2 className="text-lg font-bold text-navy">Supabase Not Connected Yet</h2>
+        <h2 className="text-lg font-bold text-navy">Dashboard Temporarily Unavailable</h2>
         <p className="mt-2 text-sm text-muted">
-          Add your Supabase credentials in <code className="rounded bg-slate-100 px-1">.env.local</code>{' '}
-          to view your published books, rentals, orders, and saved favorites.
+          Account dashboards and saved books will appear here once account services finish syncing.
         </p>
         <Link
-          href="/sell"
+          href="/marketplace"
           className="mt-5 inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
         >
-          Try Listing Form Preview
+          Browse Marketplace
         </Link>
       </div>
     );

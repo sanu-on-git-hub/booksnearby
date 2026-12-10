@@ -26,8 +26,8 @@ export default function AboutPage() {
           <BookOpen className="h-6 w-6 text-primary" />
           <h2 className="mt-3 text-base font-bold text-navy">All Genres, All Readers</h2>
           <p className="mt-1.5 text-sm text-muted">
-            Pass along novels you finished, rent a reference volume, swap paperbacks with a neighbor,
-            or donate children&apos;s books locally.
+            Pass along novels you finished, rent a reference volume, or swap paperbacks with a
+            neighbor locally.
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-surface p-6">

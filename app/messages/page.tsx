@@ -23,10 +23,9 @@ async function MessagesInbox({
     return (
       <div className="rounded-2xl border border-border bg-surface p-8 text-center">
         <MessageSquare className="mx-auto h-10 w-10 text-primary/70" />
-        <h2 className="mt-3 text-lg font-bold text-navy">Supabase Not Connected Yet</h2>
+        <h2 className="mt-3 text-lg font-bold text-navy">Messaging Temporarily Unavailable</h2>
         <p className="mt-1.5 text-sm text-muted">
-          Realtime buyer-seller chat activates once you add your Supabase project keys in{' '}
-          <code className="rounded bg-slate-100 px-1">.env.local</code>.
+          Buyer-seller chat is offline right now. Please check back shortly.
         </p>
       </div>
     );

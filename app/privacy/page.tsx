@@ -25,8 +25,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-navy">2. Location &amp; Photo Privacy</h2>
           <p className="mt-2">
-            When you create a listing or wanted request, coordinates are fuzzed by roughly 300–500
-            meters before storage and only approximate locality labels are shown publicly. Uploaded
+            When you create a listing or wanted request, coordinates are lightly adjusted (~30–40
+            meters) and public pickup landmarks are shown instead of exact door numbers. Uploaded
             book photos are re-encoded on your device to strip EXIF metadata (including GPS tags).
           </p>
         </section>
@@ -42,7 +42,34 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-navy">4. Your Rights: Export &amp; Deletion</h2>
+          <h2 className="text-lg font-semibold text-navy">4. Advertising &amp; Cookies (Google AdSense)</h2>
+          <p className="mt-2">
+            BooksNearbyMe may display advertising served by Google AdSense. Third-party vendors,
+            including Google, use cookies to serve ads based on your prior visits to this website or
+            other websites. You may opt out of personalized advertising by visiting{' '}
+            <a
+              href="https://www.google.com/settings/ads"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-primary hover:underline"
+            >
+              Google Ads Settings
+            </a>{' '}
+            or{' '}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-primary hover:underline"
+            >
+              aboutads.info
+            </a>
+            .
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-navy">5. Your Rights: Export &amp; Deletion</h2>
           <p className="mt-2">
             You may export a JSON copy of your data or permanently delete your account, listings,
             and uploaded photos at any time from your Profile &amp; Account Settings page.
@@ -50,7 +77,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-navy">5. Contact &amp; Grievance Channel</h2>
+          <h2 className="text-lg font-semibold text-navy">6. Contact &amp; Grievance Channel</h2>
           <p className="mt-2">
             For privacy inquiries, data deletion requests, or grievance concerns, email{' '}
             <a href={SUPPORT_MAILTO} className="font-semibold text-primary hover:underline">

@@ -4,11 +4,11 @@ import { formatDistanceKm, formatINR, fuzzCoordinates, haversineDistanceKm } fro
 import { loginSchema, signupSchema } from '../lib/validation/auth.ts';
 import { createListingSchema, wantedRequestSchema } from '../lib/validation/listing.ts';
 
-test('fuzzCoordinates shifts coordinates slightly for privacy', () => {
+test('fuzzCoordinates keeps tight neighborhood precision for 500m search', () => {
   const origin = { lat: 18.5204, lng: 73.8567 };
   const fuzzed = fuzzCoordinates(origin.lat, origin.lng);
   const distKm = haversineDistanceKm(origin.lat, origin.lng, fuzzed.lat, fuzzed.lng);
-  assert.ok(distKm <= 0.6, `Expected fuzzed offset <= 0.6 km, got ${distKm}`);
+  assert.ok(distKm <= 0.1, `Expected fuzzed offset <= 0.1 km, got ${distKm}`);
 });
 
 test('haversineDistanceKm computes realistic Pune-to-Mumbai distance', () => {
@@ -24,7 +24,7 @@ test('formatDistanceKm and formatINR format cleanly', () => {
   assert.equal(formatINR(420), '₹420');
 });
 
-test('createListingSchema supports sale, rent, swap, donate, and 5 conditions', () => {
+test('createListingSchema supports sale, rent, both, swap, and rejects donate', () => {
   const validSwap = createListingSchema.safeParse({
     title: 'Project Hail Mary',
     category: 'Fiction & Novels',
@@ -42,7 +42,7 @@ test('createListingSchema supports sale, rent, swap, donate, and 5 conditions', 
   });
   assert.equal(validSwap.success, true);
 
-  const validDonate = createListingSchema.safeParse({
+  const rejectedDonate = createListingSchema.safeParse({
     title: 'Illustrated Storybooks',
     category: 'Children & Young Adult',
     language: 'English',
@@ -56,7 +56,7 @@ test('createListingSchema supports sale, rent, swap, donate, and 5 conditions', 
     lng: 73.8567,
     images: [],
   });
-  assert.equal(validDonate.success, true);
+  assert.equal(rejectedDonate.success, false);
 
   const missingRentalPrice = createListingSchema.safeParse({
     title: 'Designing Data-Intensive Applications',
